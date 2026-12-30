@@ -703,6 +703,49 @@
       .dd-card { padding: 16px; border-radius: 18px; }
       .dd-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
       .dd-tab { text-align: center; padding: 7px 6px; font-size: 12px; }
+      .dd-mobile-bar {
+        top: 0;
+        margin: -12px -12px 2px;
+        border-radius: 0 0 16px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .dd-row {
+        padding: 13px;
+      }
+      .dd-row-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .dd-row-left {
+        width: 100%;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .dd-row-left > span:first-child {
+        width: auto !important;
+        min-width: 58px;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .dd-row-left strong,
+      .dd-row-left > div {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      .dd-row-right {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 9px;
+        border-top: 1px dashed rgba(148, 163, 184, 0.3);
+      }
+      .dd-row-right .dd-pill {
+        margin-right: auto;
+      }
       .ring-wrap {
         flex-direction: row;
         align-items: center;
