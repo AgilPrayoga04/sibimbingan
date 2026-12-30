@@ -1,5 +1,9 @@
 # SiBimbingan: Portal Tracking Skripsi & Logbook Digital (Laravel 11)
 
+**Live Demo:** https://sibimbingan.giilzdev.cv  
+**REST API Playground:** https://sibimbingan.giilzdev.cv/api-docs  
+**API Health Check:** https://sibimbingan.giilzdev.cv/api/v1/health
+
 Sistem informasi akademik berbasis **Laravel 11** dan **MySQL/SQLite** untuk memantau progres bab skripsi (Proposal, Bab I-V, Sidang), pengajuan jadwal bimbingan, arsip catatan revisi, cetak Kartu Kendali PDF, serta menyediakan **REST API JSON** dengan autentikasi Bearer Token.
 
 ## Fitur Utama (3 Aktor / RBAC)
