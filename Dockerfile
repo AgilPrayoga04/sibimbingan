@@ -16,6 +16,8 @@ ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV DB_CONNECTION=sqlite
 ENV SESSION_DRIVER=file
+ENV SESSION_SECURE_COOKIE=true
+ENV SESSION_SAME_SITE=none
 ENV CACHE_STORE=file
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
@@ -24,11 +26,13 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && sed -i 's/^APP_DEBUG=.*/APP_DEBUG=false/' .env \
     && sed -i 's/^SESSION_DRIVER=.*/SESSION_DRIVER=file/' .env \
     && sed -i 's/^CACHE_STORE=.*/CACHE_STORE=file/' .env \
+    && printf '\nSESSION_SECURE_COOKIE=true\nSESSION_SAME_SITE=none\n' >> .env \
     && touch database/database.sqlite \
     && php artisan key:generate --force \
     && php artisan migrate:fresh --seed --force \
-    && php artisan config:clear
+    && php artisan config:clear \
+    && chmod -R 777 storage bootstrap/cache database
 
-EXPOSE 8000
+EXPOSE 7860
 
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-7860}"]
