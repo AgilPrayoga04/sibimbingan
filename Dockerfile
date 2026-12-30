@@ -12,11 +12,22 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
 
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+ENV DB_CONNECTION=sqlite
+ENV SESSION_DRIVER=file
+ENV CACHE_STORE=file
+
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && cp -n .env.example .env || true \
+    && cp -f .env.example .env \
+    && sed -i 's/^APP_ENV=.*/APP_ENV=production/' .env \
+    && sed -i 's/^APP_DEBUG=.*/APP_DEBUG=false/' .env \
+    && sed -i 's/^SESSION_DRIVER=.*/SESSION_DRIVER=file/' .env \
+    && sed -i 's/^CACHE_STORE=.*/CACHE_STORE=file/' .env \
     && touch database/database.sqlite \
     && php artisan key:generate --force \
-    && php artisan migrate:fresh --seed --force
+    && php artisan migrate:fresh --seed --force \
+    && php artisan config:clear
 
 EXPOSE 8000
 
